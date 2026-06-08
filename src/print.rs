@@ -347,6 +347,7 @@ fn handle_module<'a>(
 ) -> Vec<Module<'a>> {
     let mut modules: Vec<Module> = Vec::new();
 
+    //if ALL_MODULES.contains(&module) || module.starts_with("fill.") {
     if ALL_MODULES.contains(&module) {
         // Write out a module if it isn't disabled
         if !context.is_module_disabled_in_config(module) {

@@ -153,7 +153,7 @@ pub fn handle<'a>(module: &str, context: &'a Context) -> Option<Module<'a>> {
             "erlang" => erlang::module(context),
             "env_var" => env_var::module(None, context),
             "fennel" => fennel::module(context),
-            "fill" => fill::module(context),
+            "fill" => fill::module(None, context),
             "fortran" => fortran::module(context),
             "fossil_branch" => fossil_branch::module(context),
             "fossil_metrics" => fossil_metrics::module(context),
@@ -232,6 +232,9 @@ pub fn handle<'a>(module: &str, context: &'a Context) -> Option<Module<'a>> {
             "zig" => zig::module(context),
             env if env.starts_with("env_var.") => {
                 env_var::module(env.strip_prefix("env_var."), context)
+            }
+            fill if fill.starts_with("fill.") => {
+                fill::module(fill.strip_prefix("fill."), context)
             }
             custom if custom.starts_with("custom.") => {
                 // SAFETY: We just checked that the module starts with "custom."
